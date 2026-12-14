@@ -47,6 +47,7 @@ function isInTeam(id) {
  */
 function removeFromTeam(id) {
   // TODO ★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 3, section « removeFromTeam ».
+  team = team.filter((teamId) => teamId !== id);
 }
 
 /**
