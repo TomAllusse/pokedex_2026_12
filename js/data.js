@@ -40,8 +40,8 @@ const STAT_LABELS = {
  */
 function formatNumber(id) {
   // TODO ★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « formatNumber ».
+  return id.toString().padStart(3, '0');
 }
-
 /**
  * ★ getFrenchName : le nom français, parmi les noms dans toutes les langues.
  *
