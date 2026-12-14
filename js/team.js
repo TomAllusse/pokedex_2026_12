@@ -29,7 +29,7 @@ let team = [];
  */
 function isInTeam(id) {
   // TODO ★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 3, section « isInTeam ».
-  return false;
+  return team.includes(id);
 }
 
 /**
