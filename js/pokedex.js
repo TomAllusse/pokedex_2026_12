@@ -140,7 +140,9 @@ function getVisiblePokemons() {
   // TODO ★★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 2, section « getVisiblePokemons ».
   const query = normalize(criteria.query.trim());
 
-  const visible = allPokemons.filter((pokemon) => normalize(pokemon.name).includes(query));
+  const number = query.replace(/^#/, '').padStart(3, '0');
+
+  const visible = allPokemons.filter((pokemon) => normalize(pokemon.name).includes(query) || pokemon.number.includes(number));
 
   if (criteria.sort === 'name') {
     visible.sort((a, b) => a.name.localeCompare(b.name, 'fr'));
