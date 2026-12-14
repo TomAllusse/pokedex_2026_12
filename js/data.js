@@ -303,15 +303,15 @@ function toPokemon(rawPokemon, typesList, abilitiesList) {
   // Pourquoi et indices : page de l'étape 1, section « toPokemon ».
   return {
     id: rawPokemon.id,
-    number: '', // TODO formatNumber
-    name: '', // TODO getFrenchName
-    types: [], // TODO getTypes
-    height: '', // TODO formatHeight
-    weight: '', // TODO formatWeight
-    abilities: [], // TODO getAbilities
-    description: '', // TODO getDescription
-    image: '', // TODO getImage
-    stats: [], // TODO getStats
+    number: formatNumber(rawPokemon.id),
+    name: getFrenchName(rawPokemon.names),
+    types: getTypes(rawPokemon.types, typesList),
+    height: formatHeight(rawPokemon.height),
+    weight: formatWeight(rawPokemon.weight),
+    abilities: getAbilities(rawPokemon.abilities, abilitiesList),
+    description: getDescription(rawPokemon.flavor_text_entries),
+    image: getImage(rawPokemon.sprites),
+    stats: getStats(rawPokemon.stats),
   };
 }
 
