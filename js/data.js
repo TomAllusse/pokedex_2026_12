@@ -366,7 +366,10 @@ async function fetchJson(fileName) {
  */
 async function loadPokedex() {
   // TODO ★★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « loadPokedex ».
-  return [];
+  const rawPokemons = await fetchJson('pokemons.json');
+  const typesList = await fetchJson('types.json');
+  const abilitiesList = await fetchJson('abilities.json');
+  return rawPokemons.map((rawPokemon) => toPokemon(rawPokemon, typesList, abilitiesList));
 }
 
 /**
