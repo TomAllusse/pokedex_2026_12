@@ -339,6 +339,11 @@ function toPokemon(rawPokemon, typesList, abilitiesList) {
  */
 async function fetchJson(fileName) {
   // TODO ★★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « fetchJson ».
+  const response = await fetch(DATA_URL + fileName);
+  if (!response.ok) {
+    throw new Error(`Impossible de charger ${fileName} (statut ${response.status})`);
+  }
+  return await response.json();
 }
 
 /**
