@@ -62,6 +62,8 @@ function formatNumber(id) {
  */
 function getFrenchName(names) {
   // TODO ★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « getFrenchName ».
+  const frenchName = names.find(element => element.language === 'fr').name;
+  return frenchName || '';
 }
 
 /**
@@ -87,6 +89,7 @@ function getFrenchName(names) {
  */
 function getImage(sprites) {
   // TODO ★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « getImage ».
+  
 }
 
 // ---------- ★★ Une fonction par champ, puis l'assemblage ----------
