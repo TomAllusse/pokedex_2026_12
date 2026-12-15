@@ -29,6 +29,13 @@ function getTeam(): array
 function findPokemonName(PDO $db, int $id): ?string
 {
     // TODO 3 ★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 6, section « TODO 3 ».
+    $sql = 'SELECT name FROM pokemon WHERE id = :id';
+    $statement = $db->prepare($sql);
+    $statement->execute(['id' => $id]);
+    $result = $statement->fetch(PDO::FETCH_ASSOC);
+    if ($result) {
+        return $result['name'];
+    }
     return null;
 }
 
@@ -51,8 +58,25 @@ function findPokemonName(PDO $db, int $id): ?string
 function addToTeam(PDO $db, int $id): array
 {
     // TODO 4 ★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 6, section « TODO 4 ».
+    $pokemonName = findPokemonName($db, $id);
+    if ($pokemonName === null) {
+        return ['ok' => false, 'message' => "Ce Pokémon n'existe pas."];
+    }
+
+    $team = getTeam();
     // TODO 6 ★★ À toi de jouer (après le TODO 5) : les deux règles de lundi. Pourquoi, découpage et indices : page de l'étape 6, section « TODO 6 ».
-    return ['ok' => false, 'message' => "Étape 6 : l'ajout est à écrire dans src/team.php (fonction addToTeam)."];
+
+    if(array_filter($team, fn (int $teamId) => $teamId === $id)){
+        return ['ok' => false, 'message' => "$pokemonName est déjà dans votre équipe."];
+    }else if(count($team) >= TEAM_MAX){
+        return ['ok' => false, 'message' => "Équipe complète (6/6) : retirez un Pokémon depuis Mon équipe."];
+    }else {
+        $team[] = $id;
+        $_SESSION['team'] = $team;
+        return ['ok' => true, 'message' => "$pokemonName rejoint votre équipe !"];
+    }
+    
+    // return ['ok' => false, 'message' => "Étape 6 : l'ajout est à écrire dans src/team.php (fonction addToTeam)."];
 }
 
 /**
@@ -69,4 +93,5 @@ function addToTeam(PDO $db, int $id): array
 function removeFromTeam(int $id): void
 {
     // TODO 5 ★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 6, section « TODO 5 ».
+    $_SESSION['team'] = array_values(array_filter(getTeam(), fn (int $teamId) => $teamId !== $id));
 }
