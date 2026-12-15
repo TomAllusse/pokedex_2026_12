@@ -97,6 +97,13 @@ function findAllPokemons(PDO $db): array
 
     $pokemons = [];
     // TODO 2 ★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 5, section « TODO 2 ».
+    $sql = 'SELECT * FROM pokemon ORDER BY id';
+    foreach ($db->query($sql) as $row) {
+        $id = $row['id'];
+        $types = $typesById[$id] ?? [];
+        $abilities = $abilitiesById[$id] ?? [];
+        $pokemons[] = toPokemon($row, $types, $abilities);
+    }
     return $pokemons;
 }
 
@@ -114,6 +121,13 @@ function findTypesById(PDO $db): array
 {
     $typesById = [];
     // TODO 3 ★★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 5, section « TODO 3 ».
+    $sql = 'SELECT pt.pokemon_id, t.type_key, t.label FROM pokemon_type pt JOIN type t ON t.type_key = pt.type_key ORDER BY pt.pokemon_id, pt.slot';
+    foreach ($db->query($sql) as $row) {
+        $typesById[$row['pokemon_id']][] = [
+            'key' => $row['type_key'],
+            'label' => $row['label'],
+        ];
+    }
     return $typesById;
 }
 
@@ -131,5 +145,16 @@ function findTypesById(PDO $db): array
 function findPokemon(PDO $db, int $id): ?array
 {
     // TODO 4 ★★★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 5, section « TODO 4 ».
+    $unPokemon = null;
+    $sql = 'SELECT * FROM pokemon WHERE id = :id';
+    $statement = $db->prepare($sql);
+    $statement->execute(['id' => $id]);
+    $row = $statement->fetch(PDO::FETCH_ASSOC);
+    if ($row) {
+        $types = findTypesById($db)[$id] ?? [];
+        $abilities = findAbilitiesById($db)[$id] ?? [];
+        $unPokemon = toPokemon($row, $types, $abilities);
+        return $unPokemon;
+    }
     return null;
 }

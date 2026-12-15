@@ -1,19 +1,23 @@
 <?php
 // Étape 4 : une première page PHP. Le serveur fabrique le HTML, le navigateur ne reçoit que le résultat.
 // Niveaux : ★ facile, ★★ moyen. Fais les TODO dans l'ordre de leurs numéros : 1, 2 et 3 (★), puis 4 et 5 (★★).
-require __DIR__ . '/partials/header.php';
 
 $pageTitle = 'Catalogue';
 
 // Écrits à la main pour l'instant : à l'étape 5, les Pokémon viendront de la base de données.
-$pokemons = [
-    ['id' => 1, 'name' => 'Bulbizarre', 'type' => 'Plante'],
-    ['id' => 4, 'name' => 'Salamèche', 'type' => 'Feu'],
-    ['id' => 7, 'name' => 'Carapuce', 'type' => 'Eau'],
-    ['id' => 25, 'name' => 'Pikachu', 'type' => 'Électrik'],
-];
+// $pokemons = [
+//     ['id' => 1, 'name' => 'Bulbizarre', 'type' => 'Plante'],
+//     ['id' => 4, 'name' => 'Salamèche', 'type' => 'Feu'],
+//     ['id' => 7, 'name' => 'Carapuce', 'type' => 'Eau'],
+//     ['id' => 25, 'name' => 'Pikachu', 'type' => 'Électrik'],
+// ];
+require __DIR__ . '/src/db.php';
+require __DIR__ . '/src/pokemon.php';
+$pokemons = findAllPokemons(getDb());
+
 
 // TODO 4 ★★ À toi de jouer : colle ici le haut de la page (partials/header.php). Pourquoi, découpage et indices : page de l'étape 4, section « TODO 4 ».
+require __DIR__ . '/partials/header.php';
 ?>
 <p class="status">
   <!-- TODO 1 ★ À toi de jouer : le nombre de Pokémon de $pokemons. Pourquoi, découpage et indices : page de l'étape 4, section « TODO 1 ». Pokémon -->
@@ -32,5 +36,7 @@ $pokemons = [
   </li>
   <?php endforeach; ?>
 </ul>
-<?php // TODO 5 ★★ À toi de jouer : colle ici le bas de la page (partials/footer.php). Pourquoi, découpage et indices : page de l'étape 4, section « TODO 5 ». ?>
-<?php require __DIR__ . '/partials/footer.php'; ?>
+<?php 
+  // TODO 5 ★★ À toi de jouer : colle ici le bas de la page (partials/footer.php). Pourquoi, découpage et indices : page de l'étape 4, section « TODO 5 ».
+  require __DIR__ . '/partials/footer.php';
+?>

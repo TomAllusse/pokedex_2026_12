@@ -7,4 +7,15 @@ require __DIR__ . '/../src/json.php';
 require __DIR__ . '/../src/pokemon.php';
 
 // TODO 5 ★★★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 5, section « TODO 5 ».
-sendJson(['error' => 'Étape 5 : api/pokemon.php est à écrire (bonus ★★★).'], 501);
+
+$id = $_GET['id'] ?? null;
+if(!filter_var($id, FILTER_VALIDATE_INT)) {
+    sendJson(['error' => 'ID invalide.'], 400);
+}
+
+$pokemon = findPokemon(getDb(), (int) $id);
+if($pokemon === null) {
+    sendJson(['error' => 'Pokémon introuvable.'], 404);
+}else {
+    sendJson($pokemon);
+}
