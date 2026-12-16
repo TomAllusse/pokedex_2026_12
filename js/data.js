@@ -40,6 +40,8 @@ const STAT_LABELS = {
  */
 function formatNumber(id) {
   // TODO ★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « formatNumber ».
+  
+  // Utilisation de toString() pour convertir le nombre en chaîne, pour ensuite utiliser slice. On met slice(-3) pour prendre les 3 derniers caractères, et padStart(3, '0') pour compléter avec des zéros à gauche (Si le nombre a moins de 3 chiffres).
   return id.toString().slice(-3).padStart(3, '0');
 }
 /**
@@ -62,8 +64,10 @@ function formatNumber(id) {
  */
 function getFrenchName(names) {
   // TODO ★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « getFrenchName ».
-  const frenchName = names.find(element => element.language === 'fr').name;
-  return frenchName || '';
+  // Utilisation de find pour chercher l'élément dont la langue est 'fr' et stocker le nom dans frenchName. Si aucun nom français n'est trouvé, on retourne une chaîne vide.
+  const frenchName = names.find(element => element.language === 'fr').name ?? '';
+  // On retourne le nom français trouvé, ou une chaîne vide si aucun nom français n'a été trouvé.
+  return frenchName;
 }
 
 /**
@@ -89,6 +93,7 @@ function getFrenchName(names) {
  */
 function getImage(sprites) {
   // TODO ★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « getImage ».
+  // On retourne l'adresse de l'image officielle en accédant à l'objet sprites, puis à la clé 'other' qui contient 'official-artwork' (en utilisant des crochets pour accéder à cette clé avec un tiret), et enfin à la clé 'front_default'.
   return sprites.other['official-artwork'].front_default;
 }
 
@@ -110,7 +115,9 @@ function getImage(sprites) {
  */
 function formatHeight(decimeters) {
   // TODO ★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « formatHeight et formatWeight ».
+  // On divise la taille en décimètres par 10 pour obtenir la taille en mètres
   let metre = decimeters / 10;
+  // On utilise toFixed(1) pour avoir un chiffre après la virgule. Ensuite, on convertit en chaîne et on remplace le point par une virgule pour respecter le format français et on ajoute " m" à la fin pour qu'on sache que c'est en mètres.
   return metre.toFixed(1).toString().replace('.', ',') + ' m';
 }
 
@@ -130,7 +137,9 @@ function formatHeight(decimeters) {
  */
 function formatWeight(hectograms) {
   // TODO ★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « formatHeight et formatWeight ».
+  // On divise le poids en hectogrammes par 10 pour obtenir le poids en kilogrammes
   let kg = hectograms / 10;
+  // On utilise toFixed(1) pour avoir un chiffre après la virgule. Ensuite, on convertit en chaîne et on remplace le point par une virgule pour respecter le format français et on ajoute " kg" à la fin pour qu'on sache que c'est en kilogrammes.
   return kg.toFixed(1).toString().replace('.', ',') + ' kg';
 }
 
@@ -160,11 +169,13 @@ function formatWeight(hectograms) {
  */
 function getDescription(descriptions) {
   // TODO ★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « getDescription ».
+  // On utilise findLast pour trouver la dernière description dont la langue est 'fr'.
   descriptions = descriptions.findLast(element => element.language === 'fr');
+  // Si aucune description française n'est trouvée, on retourne une chaîne vide.
   if (!descriptions) {
     return '';
   }
-  
+  // On retourne la description en remplaçant les retours à la ligne et les sauts de page par des espaces, en supprimant les espaces en début et fin de chaîne.
   return descriptions.flavor_text.replace(/\s+/g, ' ').trim();
 }
 
@@ -193,9 +204,11 @@ function getDescription(descriptions) {
  */
 function getTypes(rawTypes, typesList) {
   // TODO ★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « getTypes et getAbilities ».
-
+  // On utilise map pour transformer chaque type brut en un objet avec la clé 'key' et le libellé français 'label'.
   return rawTypes.map((rawType) => {
+    // On utilise find pour chercher le type correspondant dans typesList en comparant le nom anglais.
     const type = typesList.find((item) => item.name === rawType.type);
+    // On retourne un objet avec la clé 'key' et le libellé français 'label'.
     return { key: rawType.type, label: type.names.fr };
   });
 }
@@ -226,8 +239,11 @@ function getTypes(rawTypes, typesList) {
  */
 function getAbilities(rawAbilities, abilitiesList) {
   // TODO ★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « getTypes et getAbilities ».
+  // On utilise map pour transformer chaque capacité brute en son nom français.
   return rawAbilities.map((rawAbility) => {
+    // On utilise find pour chercher la capacité correspondante dans abilitiesList en comparant le nom anglais.
     const ability = abilitiesList.find((item) => item.name === rawAbility.ability);
+    // On retourne le nom français de la capacité.
     return ability.names.fr;
   });
 }
@@ -260,7 +276,8 @@ function getAbilities(rawAbilities, abilitiesList) {
  */
 function getStats(rawStats) {
   // TODO ★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « getStats ».
-    return rawStats.map((rawStat) => ({
+  // On utilise map pour transformer chaque statistique brute en un objet avec la clé 'key', le libellé français 'label' et la valeur 'value'.
+  return rawStats.map((rawStat) => ({
     key: rawStat.stat,
     label: STAT_LABELS[rawStat.stat],
     value: rawStat.base_stat,
@@ -301,6 +318,7 @@ function getStats(rawStats) {
 function toPokemon(rawPokemon, typesList, abilitiesList) {
   // TODO ★★ À toi de jouer : remplace chaque valeur vide par l'appel d'une de tes fonctions.
   // Pourquoi et indices : page de l'étape 1, section « toPokemon ».
+  // On retourne un objet représentant le Pokémon, en utilisant les fonctions définies précédemment pour transformer les données brutes en données propres.
   return {
     id: rawPokemon.id,
     number: formatNumber(rawPokemon.id),
@@ -339,10 +357,13 @@ function toPokemon(rawPokemon, typesList, abilitiesList) {
  */
 async function fetchJson(fileName) {
   // TODO ★★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « fetchJson ».
+  // On utilise fetch pour récupérer le fichier JSON à l'adresse DATA_URL + fileName.
   const response = await fetch(DATA_URL + fileName);
+  //  On vérifie si la réponse est correcte. Si ce n'est pas le cas, on lance une erreur avec un message indiquant quel fichier n'a pas pu être chargé et le statut de la réponse.
   if (!response.ok) {
     throw new Error(`Impossible de charger ${fileName} (statut ${response.status})`);
   }
+  // On retourne le contenu du fichier JSON en utilisant response.json().
   return await response.json();
 }
 
@@ -366,9 +387,11 @@ async function fetchJson(fileName) {
  */
 async function loadPokedex() {
   // TODO ★★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « loadPokedex ».
+  // On utilise fetchJson pour charger les fichiers JSON nécessaires : pokemons.json, types.json et abilities.json.
   const rawPokemons = await fetchJson('pokemons.json');
   const typesList = await fetchJson('types.json');
   const abilitiesList = await fetchJson('abilities.json');
+  // On utilise map pour transformer chaque Pokémon brut en Pokémon propre en appelant toPokemon avec les listes de types et de capacités.
   return rawPokemons.map((rawPokemon) => toPokemon(rawPokemon, typesList, abilitiesList));
 }
 
