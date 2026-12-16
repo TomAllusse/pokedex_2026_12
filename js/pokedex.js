@@ -57,30 +57,50 @@ const sortButton = document.querySelector('#sort'); // le bouton de tri (# ou A)
  */
 function createCard(pokemon) {
   // TODO ★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 2, section « createCard ».
+  // On crée les éléments nécessaires pour la carte du Pokémon
+  // On crée un élément 'span' pour le numéro du Pokémon
   const number = document.createElement('span');
+  // On lui attribue la classe 'card-number'
   number.className = 'card-number';
+  // On lui attribue le texte du numéro du Pokémon, précédé d'un '#'
   number.textContent = `#${pokemon.number}`;
 
+  // On crée un élément 'img' pour l'image du Pokémon
   const image = document.createElement('img');
+  // On lui attribue la classe 'card-image'
   image.className = 'card-image';
+  // On lui attribue la source de l'image du Pokémon
   image.src = pokemon.image;
+  // On lui attribue un alt vide
   image.alt = '';
+  // On lui attribue une largeur et une hauteur de 72 pixels
   image.width = 72;
   image.height = 72;
 
+  // On crée un élément 'span' pour le nom du Pokémon
   const name = document.createElement('span');
+  // On lui attribue la classe 'card-name'
   name.className = 'card-name';
+  // On lui attribue le texte du nom du Pokémon
   name.textContent = pokemon.name;
 
+  // On crée un élément 'button' pour la carte du Pokémon
   const button = document.createElement('button');
+  // On lui attribue le type 'button'
   button.type = 'button';
+  // On lui attribue la classe 'card'
   button.className = 'card';
+  // On lui attribue un data-id contenant l'identifiant du Pokémon
   button.dataset.id = pokemon.id;
+  // On ajoute les éléments enfants à la carte
   button.append(number, image, name);
 
+  // On crée un élément 'li' pour contenir la carte du Pokémon
   const item = document.createElement('li');
 
+  // On ajoute la carte à l'élément 'li'
   item.append(button);
+  // On renvoie l'item contenant la carte du Pokémon
   return item;
 }
 
@@ -101,13 +121,17 @@ function createCard(pokemon) {
  */
 function renderList(pokemons) {
   // TODO ★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 2, section « renderList ».
+  // On vide la liste des cartes Pokémon
   listElement.replaceChildren();
 
+  // On parcourt la liste des Pokémon reçue en paramètre
   for (const unPokemon of pokemons) {
+    // On crée une carte pour chaque Pokémon et on l'ajoute à la liste
     listElement.append(createCard(unPokemon));
   }
 
-    listStatus.textContent = pokemons.length === 0 ? 'Aucun Pokémon ne correspond à votre recherche.' : '';
+  // On met à jour le message de statut en fonction du nombre de Pokémon affichés (Si la liste est vide, on affiche un message, sinon on vide le message)
+  listStatus.textContent = pokemons.length === 0 ? 'Aucun Pokémon ne correspond à votre recherche.' : '';
 }
 
 /**
@@ -138,17 +162,24 @@ function normalize(text) {
  */
 function getVisiblePokemons() {
   // TODO ★★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 2, section « getVisiblePokemons ».
+  // On normalise la requête de recherche en supprimant les espaces du début et de la fin et en la mettant en minuscules
   const query = normalize(criteria.query.trim());
 
+  // On récupère le numéro du Pokémon en supprimant le '#' au début et en ajoutant des zéros devant pour avoir 3 chiffres maximum
   const number = query.replace(/^#/, '').padStart(3, '0');
 
+  // On filtre les Pokémon pour ne garder que ceux dont le nom contient la requête ou dont le numéro contient le numéro recherché
   const visible = allPokemons.filter((pokemon) => normalize(pokemon.name).includes(query) || pokemon.number.includes(number));
 
+  // On trie les Pokémon selon le critère de tri choisi par l'utilisateur (par nom ou par numéro)
   if (criteria.sort === 'name') {
+    // On utilise localeCompare pour trier les noms en français
     visible.sort((a, b) => a.name.localeCompare(b.name, 'fr'));
   } else {
+    // On trie par numéro (id)
     visible.sort((a, b) => a.id - b.id);
   }
+  // On renvoie la liste des Pokémon visibles après filtrage et tri
   return visible;
 }
 
@@ -178,12 +209,15 @@ function refreshList() {
  */
 function setupList() {
   // TODO ★★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 2, section « setupList ».
+  // À chaque lettre tapée : on garde la recherche, puis on refresh la liste
   searchInput.addEventListener('input', () => {
     criteria.query = searchInput.value;
     refreshList();
   });
 
+  // À chaque clic sur le bouton de tri : on change le critère, le texte et l'aria-label, puis on refresh la liste
   sortButton.addEventListener('click', () => {
+    // On bascule le critère de tri entre 'number' et 'name'
     if (criteria.sort === 'number') {
       criteria.sort = 'name';
       sortButton.textContent = 'A';
@@ -196,20 +230,26 @@ function setupList() {
     refreshList();
   });
 
+  // À chaque clic sur une carte : on ouvre la fiche du Pokémon correspondant
   listElement.addEventListener('click', (event) => {
+    // On cherche l'élément le plus proche avec la classe 'card' à partir de l'élément cliqué
     const card = event.target.closest('.card');
+    // Si on n'a pas trouvé de carte, on ne fait rien
     if (!card) {
       return;
     }
+    // On récupère l'identifiant du Pokémon à partir de l'attribut data-id de la carte et on l'affiche dans la fiche
     showDetail(Number(card.dataset.id));
   });
 
   // TODO ★★★ Les flèches de la fiche : voir la spécification au-dessus de cette fonction. Indices : page de l'étape 2, section « Les flèches ».
+  // On ajoute un écouteur de clic sur le bouton de la flèche précédente
   document.querySelector('#detail-prev').addEventListener('click', () => {
     if (currentPokemon) {
       showDetail(currentPokemon.id - 1);
     }
   });
+  // On ajoute un écouteur de clic sur le bouton de la flèche suivante
   document.querySelector('#detail-next').addEventListener('click', () => {
     if (currentPokemon) {
       showDetail(currentPokemon.id + 1);
@@ -298,30 +338,42 @@ function showDetail(id) {
   // TODO ★★★ À toi de jouer : remplis la fiche avec ce Pokémon (spécification ci-dessus).
   // Pourquoi, découpage et indices : page de l'étape 2, section « showDetail ».
 
-  // La couleur de la fiche vient du type principal.
+  // La couleur de la fiche vient du type principal
   document.querySelector('#view-detail').dataset.type = pokemon.types[0].key;
 
-  // Les textes et l'image.
+  // Les textes : nom, numéro
   document.querySelector('#detail-name').textContent = pokemon.name;
   document.querySelector('#detail-number').textContent = `#${pokemon.number}`;
+
+  // L'image du Pokémon : src et alt
   const image = document.querySelector('#detail-image');
   image.src = pokemon.image;
   image.alt = pokemon.name;
+
+  // Les textes : poids, taille, capacités et description
   document.querySelector('#detail-weight').textContent = pokemon.weight;
   document.querySelector('#detail-height').textContent = pokemon.height;
   document.querySelector('#detail-abilities').textContent = pokemon.abilities.join('\n'); // une par ligne
   document.querySelector('#detail-description').textContent = pokemon.description;
 
-  // Les types : on vide, puis une pastille par type.
+  // La liste des types : on sélectionne l'élément "detail-types"
   const typesList = document.querySelector('#detail-types');
+
+  // On vide la liste des types avant de la remplir avec les types du Pokémon
   typesList.replaceChildren();
+  
+  // On parcourt les types du Pokémon et on crée une pastille pour chaque type avec createTypePill
   for (const type of pokemon.types) {
     typesList.append(createTypePill(type));
   }
 
-  // Les statistiques : on vide, puis une ligne par statistique.
+  // La liste des statistiques : on sélectionne l'élément "detail-stats"
   const statsList = document.querySelector('#detail-stats');
+
+  // On vide la liste des statistiques avant de la remplir avec les statistiques du Pokémon
   statsList.replaceChildren();
+
+  // On parcourt les statistiques du Pokémon et on crée une ligne pour chaque statistique avec createStatRow
   for (const stat of pokemon.stats) {
     statsList.append(createStatRow(stat));
   }
