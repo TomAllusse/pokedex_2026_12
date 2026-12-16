@@ -29,6 +29,7 @@ let team = [];
  */
 function isInTeam(id) {
   // TODO ★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 3, section « isInTeam ».
+  // On utilise la méthode includes() pour vérifier si l'id est présent dans le tableau team.
   return team.includes(id);
 }
 
@@ -47,6 +48,7 @@ function isInTeam(id) {
  */
 function removeFromTeam(id) {
   // TODO ★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 3, section « removeFromTeam ».
+  // On utilise la méthode filter(), qui enlève tous les éléments égaux à l'id donné, pour créer un nouveau tableau sans ce Pokémon.
   team = team.filter((teamId) => teamId !== id);
 }
 
@@ -68,8 +70,10 @@ function removeFromTeam(id) {
  */
 function addToTeam(id) {
   // TODO ★★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 3, section « addToTeam ».
+  // On cherche le Pokémon correspondant à l'id dans allPokemons pour obtenir son nom.
   const pokemon = allPokemons.find((p) => p.id === id);
   
+  // On vérifie si le Pokémon est déjà dans l'équipe ou si l'équipe est pleine, et on retourne un message en fonction de si l'ajout est possible (Pokemon déjà dans l'équipe ou non) ou si l'équipe est pleine.
   if (isInTeam(id)) {
     return { ok: false, message: `${pokemon.name} est déjà dans votre équipe.` };
   }else if (team.length >= TEAM_MAX) {
