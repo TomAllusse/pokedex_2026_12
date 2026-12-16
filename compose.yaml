@@ -11,16 +11,26 @@ services:
     volumes:
       - db-data:/var/lib/mysql
       - ./database:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      retries: 20
 
   # TODO ★ step 9 « L'application en compose » : … (le TODO de cet après-midi, laisse-le)
   app:
     build: .
+    image: gotgamerops/pokedex:1.0
     ports:
       - "8080:80"
     environment:
       DB_HOST: db
       DB_PASSWORD: pokedex
-
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./:/var/www/html/
+      - ./config.docker.php:/var/www/html/config.php:ro
 
 volumes:
   db-data:
