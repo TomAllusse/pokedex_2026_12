@@ -317,4 +317,34 @@ function createEmptySlot() {
  */
 function renderSummary(members) {
   // TODO Bonus ★★★ Indices : page de l'étape 3, section « renderSummary ».
+  // On sélectionne l'élément #team-summary pour y afficher le résumé de l'équipe.
+  const summary = document.querySelector('#team-summary');
+
+  // Équipe vide : on remet le paragraphe d'attente
+  if (members.length === 0) {
+    summary.innerHTML = '<p class="summary-empty">Ajoutez des Pokémon depuis leur fiche : le résumé apparaîtra ici.</p>';
+    return;
+  }
+
+  // Types couverts par l'équipe, sans doublon, en pastilles
+  const uniqueTypes = new Map();
+  members.forEach((pokemon) => {
+    pokemon.types.forEach((type) => uniqueTypes.set(type.key, type));
+  });
+
+  // On crée les pastilles HTML pour chaque type unique et on les joint en une seule chaîne.
+  const pastille = [...uniqueTypes.values()].map((type) => `<li class="type-pill" data-type="${type.key}">${type.label}</li>`).join('');
+
+  // Moyenne du total des stats de chaque membre
+  const totals = members.map((pokemon) =>
+    Object.values(pokemon.stats).reduce((sum, value) => sum + value, 0)
+  );
+  // On calcule la moyenne des totaux et on l'arrondit à l'entier le plus proche.
+  const moyenne = Math.round(totals.reduce((sum, total) => sum + total, 0) / members.length);
+
+  // On met à jour le contenu HTML de #team-summary avec les pastilles et la moyenne calculée.
+  summary.innerHTML = `
+    <ul class="summary-types">${pastille}</ul>
+    <p class="summary-empty">Moyenne du total des statistiques : <strong>${moyenne}</strong></p>
+  `;
 }
